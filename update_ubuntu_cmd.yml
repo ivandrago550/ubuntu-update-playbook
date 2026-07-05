@@ -1,7 +1,7 @@
 ---
 - name: Actualizar sistema Ubuntu con comandos directos
   hosts: all
-  become: yes
+  become: no
   tasks:
     - name: Ejecutar apt update && apt upgrade -y
       ansible.builtin.shell:
