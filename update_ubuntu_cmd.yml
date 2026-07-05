@@ -1,0 +1,17 @@
+---
+- name: Actualizar sistema Ubuntu con comandos directos
+  hosts: all
+  become: yes
+  tasks:
+    - name: Ejecutar apt update && apt upgrade -y
+      ansible.builtin.shell:
+        cmd: apt update && apt upgrade -y
+      register: result
+
+    - name: Mostrar salida del comando
+      ansible.builtin.debug:
+        var: result.stdout_lines
+
+    - name: Mensaje de éxito
+      ansible.builtin.debug:
+        msg: "Sistema actualizado correctamente."
